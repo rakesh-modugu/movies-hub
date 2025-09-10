@@ -1,0 +1,27 @@
+:root {
+  --black-light: #555; /* adjust as needed */
+}
+
+.pageNotFound {
+  height: 700px;
+  padding-top: 200px;
+}
+
+/* Content Wrapper */
+.pageNotFound .contentWrapper {
+  text-align: center;
+  color: var(--black-light);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Big Text */
+.pageNotFound .contentWrapper .bigText {
+  font-size: 150px;
+  font-weight: 700;
+}
+
+/* Small Text */
+.pageNotFound .contentWrapper .smallText {
+  font-size: 44px;
+}

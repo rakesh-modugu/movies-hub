@@ -1,0 +1,189 @@
+/* ---------------- Movie Card ---------------- */
+.movieCard {
+  width: calc(50% - 5px);
+  margin-bottom: 25px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+@media only screen and (min-width: 768px) {
+  .movieCard { width: calc(25% - 15px); }
+}
+@media only screen and (min-width: 1024px) {
+  .movieCard { width: calc(20% - 16px); }
+}
+.movieCard .posterBlock {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1.5;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 10px;
+  transition: all 0.5s ease;
+}
+.movieCard .posterBlock .lazy-load-image-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.movieCard .posterBlock .lazy-load-image-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.movieCard .posterBlock .circleRating {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  top: 30px;
+  background-color: white;
+  flex-shrink: 0;
+}
+@media only screen and (min-width: 768px) {
+  .movieCard .posterBlock .circleRating {
+    width: 50px;
+    height: 50px;
+  }
+}
+.movieCard .posterBlock .genres {
+  display: none;
+  position: relative;
+}
+@media only screen and (min-width: 768px) {
+  .movieCard .posterBlock .genres {
+    display: flex;
+    flex-flow: wrap;
+    justify-content: flex-end;
+  }
+}
+.movieCard .textBlock {
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+.movieCard .textBlock .title {
+  font-size: 16px;
+  margin-bottom: 10px;
+  line-height: 24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1; /* ellipsis for 1 line */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media only screen and (min-width: 768px) {
+  .movieCard .textBlock .title { font-size: 20px; }
+}
+.movieCard .textBlock .date {
+  font-size: 14px;
+  opacity: 0.5;
+}
+.movieCard:hover .posterBlock { opacity: 0.5; }
+
+
+/* ---------------- Carousel Section ---------------- */
+.carouselSection {
+  position: relative;
+  margin-bottom: 70px;
+}
+.carouselSection > .contentWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.carouselSection .carouselTitle {
+  font-size: 24px;
+  color: white;
+  font-weight: normal;
+}
+
+
+/* ---------------- Genres ---------------- */
+.genres {
+  display: flex;
+  gap: 5px;
+}
+.genres .genre {
+  background-color: var(--pink);
+  padding: 3px 5px;
+  font-size: 12px;
+  border-radius: 4px;
+  color: white;
+  white-space: nowrap;
+}
+
+
+/* ---------------- Loading Spinner ---------------- */
+.loadingSpinner {
+  width: 100%;
+  height: 150px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loadingSpinner.initial { height: 700px; }
+.loadingSpinner .spinner {
+  animation: rotate 2s linear infinite;
+  z-index: 2;
+  width: 50px;
+  height: 50px;
+}
+.loadingSpinner .spinner .path {
+  stroke: hsl(210, 70%, 75%);
+  stroke-linecap: round;
+  animation: dash 1.5s ease-in-out infinite;
+}
+@keyframes rotate { 100% { transform: rotate(360deg); } }
+@keyframes dash {
+  0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
+  100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+}
+
+
+/* ---------------- Switching Tabs ---------------- */
+.switchingTabs {
+  height: 34px;
+  background-color: white;
+  border-radius: 20px;
+  padding: 2px;
+}
+.switchingTabs .tabItems {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  position: relative;
+}
+.switchingTabs .tabItems .tabItem {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  color: var(--black);
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.switchingTabs .tabItems .tabItem.active { color: white; }
+.switchingTabs .tabItems .movingBg {
+  height: 30px;
+  width: 100px;
+  border-radius: 15px;
+  background-image: var(--gradient);
+  position: absolute;
+  left: 0;
+  transition: left 0.4s cubic-bezier(0.88, -0.35, 0.565, 1.35);
+}
